@@ -10,7 +10,7 @@ Nautilus quits about 30 seconds after its last window closes. In normal use, alm
 
 This project consists of two parts:
 
-- **`keepalive.py`**: a small nautilus-python extension that takes a permanent hold on the Nautilus application, so it doesn't quit when idle.
+- **`nautilus-keepalive.py`**: a small nautilus-python extension that takes a permanent hold on the Nautilus application, so it doesn't quit when idle.
 - **`nautilus-keepalive.service`**: a systemd user service that starts Nautilus in the background at login and restarts it if it crashes.
 
 ## Cost
@@ -40,7 +40,7 @@ sudo apt install python3-nautilus
 
    ```
    mkdir -p ~/.local/share/nautilus-python/extensions
-   cp keepalive.py ~/.local/share/nautilus-python/extensions/
+   cp nautilus-keepalive.py ~/.local/share/nautilus-python/extensions/
    ```
 
 2. Copy and enable the service:
@@ -86,7 +86,7 @@ systemctl --user status nautilus-keepalive.service
 ```
 systemctl --user disable --now nautilus-keepalive.service
 rm ~/.config/systemd/user/nautilus-keepalive.service
-rm ~/.local/share/nautilus-python/extensions/keepalive.py
+rm ~/.local/share/nautilus-python/extensions/nautilus-keepalive.py
 systemctl --user daemon-reload
 nautilus -q
 ```
