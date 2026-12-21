@@ -8,9 +8,21 @@
 # extension takes a permanent hold on the Nautilus GApplication, so it
 # stays running once started.
 #
-# Install to: ~/.local/share/nautilus-python/extensions/keepalive.py
+# The hold is only taken in a GNOME session. On other desktops (niri,
+# Sway, KDE, ...) Nautilus keeps its normal behavior and quits when idle.
+#
+# Install to: ~/.local/share/nautilus-python/extensions/nautilus-keepalive.py
+
+import os
 
 from gi.repository import GObject, GLib, Gio, Nautilus
+
+
+def _is_gnome():
+    # XDG_CURRENT_DESKTOP is a colon-separated list, e.g. "GNOME" or
+    # "ubuntu:GNOME".
+    desktops = os.environ.get("XDG_CURRENT_DESKTOP", "").split(":")
+    return "GNOME" in desktops
 
 
 def _hold():
@@ -22,7 +34,10 @@ def _hold():
     return False
 
 
-GLib.idle_add(_hold)
+if _is_gnome():
+    GLib.idle_add(_hold)
+else:
+    print("keepalive: not a GNOME session, no hold taken", flush=True)
 
 
 class KeepAlive(GObject.GObject, Nautilus.MenuProvider):
